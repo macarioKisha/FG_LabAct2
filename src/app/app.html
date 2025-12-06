@@ -1,0 +1,27 @@
+<div class="container">
+  <h1>Order Card</h1>
+  <hr>
+
+  <div class="card">
+    <div class="card-content">
+      <h3>Recipe Name: <span class="recipe">{{ recipeName }}</span></h3>
+      <h3>Number of Orders: <span class="order">{{ orders }}</span></h3>
+      <h3>Ingredients: <span class="ingred">{{ ingredients }}</span></h3>
+  </div>
+
+  <hr>
+  <div class="card">
+    <div class="card-content">
+      <input type="text" [value]="recipeName" readonly title="Recipe Name"><br>
+      <input type="number"  [value]="orders" readonly title="Number of Orders"><br>
+      <input type="text"  [value]="ingredients" readonly title="Ingredients"><br>
+    </div>
+  </div>
+
+  <hr>
+  <div class="card">
+    <input #newRecipeName placeholder="Enter recipe name"> <br>
+    <input #newOrders placeholder="Enter number of order"> <br>
+    <input #newIngredients placeholder="Enter the ingredient"><br>
+    <button (click)="updateRecipe(newRecipeName.value, newOrders.value, newIngredients.value)" class="update-btn" type="button"> Update</button>
+  </div>
